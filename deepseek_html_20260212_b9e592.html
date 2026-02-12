@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Valen! 🎂</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #fce4ec;
+            font-family: 'Arial', sans-serif;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .card {
+            max-width: 550px;
+            width: 100%;
+            background: white;
+            border-radius: 40px;
+            padding: 30px 25px;
+            box-shadow: 0 10px 0 #ff99aa, 0 15px 30px rgba(255, 80, 100, 0.2);
+            border: 5px solid #ffe0e5;
+            position: relative;
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .title {
+            background: #ffb347;
+            padding: 12px 20px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            font-size: 1.4rem;
+            text-shadow: 2px 2px 0 #e68a00;
+            box-shadow: 0 5px 0 #cc7a00;
+        }
+        
+        .emoji-besar {
+            font-size: 2.5rem;
+        }
+        
+        .foto-area {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            border: 8px solid #ffccd5;
+            overflow: hidden;
+            box-shadow: 0 8px 0 #ff99aa;
+            background: #ffe0e7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .foto-area img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .foto-placeholder {
+            text-align: center;
+            color: #b36b7a;
+        }
+        
+        .foto-placeholder i {
+            font-size: 4rem;
+            color: #ff8da1;
+        }
+        
+        .nama {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #d64161;
+            text-align: center;
+            margin: 5px 0;
+            letter-spacing: 2px;
+            text-shadow: 3px 3px 0 #ffd9e2;
+        }
+        
+        .badge-temen {
+            background: #6a994e;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 40px;
+            display: inline-block;
+            margin: 10px auto;
+            font-weight: bold;
+            font-size: 1rem;
+            border: 3px solid #a7c957;
+            box-shadow: 0 4px 0 #386641;
+        }
+        
+        .bubble-ucapan {
+            background: #e2f0d9;
+            padding: 25px;
+            border-radius: 30px 30px 30px 10px;
+            margin: 25px 0;
+            border: 4px solid #a7c957;
+            position: relative;
+        }
+        
+        .bubble-ucapan:after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 25px;
+            width: 25px;
+            height: 25px;
+            background: #e2f0d9;
+            border-right: 4px solid #a7c957;
+            border-bottom: 4px solid #a7c957;
+            transform: rotate(45deg);
+        }
+        
+        .btn {
+            background: #ffb3c6;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #8e3a4b;
+            border-bottom: 8px solid #ff8da1;
+            cursor: pointer;
+            transition: 0.1s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 5px;
+        }
+        
+        .btn:active {
+            border-bottom-width: 3px;
+            transform: translateY(5px);
+        }
+        
+        .btn-orange {
+            background: #ffd966;
+            border-bottom-color: #e6b800;
+            color: #664500;
+        }
+        
+        .kotak-ucapan {
+            background: #fff3cd;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .kotak-ucapan.show {
+            display: block;
+        }
+        
+        .input-ucapan {
+            width: 100%;
+            padding: 12px;
+            border: 4px solid #ffb3c6;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .countdown-simple {
+            background: #c1d3fe;
+            padding: 15px;
+            border-radius: 20px;
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            color: #1e3d6b;
+            font-weight: bold;
+        }
+        
+        .list-ucapan {
+            margin: 20px 0;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 5px;
+        }
+        
+        .item-ucapan {
+            background: #f8f0fc;
+            padding: 15px;
+            border-radius: 15px;
+            margin-bottom: 10px;
+            border-left: 10px solid #cdb4ff;
+        }
+        
+        .footer-simple {
+            text-align: center;
+            margin-top: 30px;
+            color: #9c6f72;
+            border-top: 3px dashed #ffccd5;
+            padding-top: 20px;
+        }
+        
+        .flex-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+        
+        .tebal {
+            font-weight: 800;
+            background: #ffe066;
+            padding: 2px 8px;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <!-- HEADER SIMPLE TAPI SERU -->
+        <div class="header">
+            <span class="title">
+                🎂 HBD!
+            </span>
+            <span class="emoji-besar">
+                🎉🎈🎊
+            </span>
+        </div>
+        
+        <!-- FOTO VALEN -->
+        <div class="foto-area" id="fotoValen">
+            <!-- Foto akan dimuat lewat JS -->
+        </div>
+        
+        <!-- NAMA DAN BADGE BESTIE -->
+        <div class="nama">
+            VALEN
+        </div>
+        <div style="text-align: center;">
+            <span class="badge-temen">
+                <i class="fas fa-handshake"></i> BESTIE BANGET
+            </span>
+        </div>
+        
+        <!-- UMUR (OTOMATIS) -->
+        <div style="text-align: center; margin: 15px 0 5px; font-size: 1.3rem;">
+            <span style="background: #ffe6f0; padding: 8px 25px; border-radius: 40px;">
+                ✨ <span id="umurValen">21</span> TAHUN ✨
+            </span>
+        </div>
+        
+        <!-- BUBBLE UCAPAN UTAMA (SIMPLE TAPI HANGAT) -->
+        <div class="bubble-ucapan">
+            <p style="font-size: 1.3rem; margin-bottom: 12px; font-weight: bold;">
+                HALO VALEN! 👋
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.5; margin-bottom: 10px;">
+                <span style="font-size: 1.5rem;">🎂</span> SELAMAT ULANG TAHUN YAA!
+            </p>
+            <p style="font-size: 1.1rem; line-height: 1.5;">
+                Semoga panjang umur, makin cantik, makin sukses, 
+                dan makin <span class="tebal">KAYA RAYA</span> biar bisa traktir temen-temen! 😂🤞
+            </p>
+            <p style="margin-top: 15px; font-style: italic; color: #386641;">
+                "Jangan lupa bahagia hari ini dan seterusnya ya bestie!"
+            </p>
+        </div>
+        
+        <!-- UCAPAN DARI TEMEN-TEMEN (SIMPLE) -->
+        <h3 style="display: flex; gap: 8px; color: #9d4e5a; margin-top: 25px;">
+            <i class="fas fa-comment-dots"></i> UCAPAN DARI TEMEN 
+            <span style="background: #cdb4ff; padding: 3px 12px; border-radius: 30px; font-size: 0.9rem; color: #3d2b5c;">+3</span>
+        </h3>
+        
+        <div class="list-ucapan" id="daftarUcapan">
+            <div class="item-ucapan">
+                "Val! Happy birthday! Semoga makin sukses dan cepet kaya ya biar nyenengin temen-temen. 😁"
+                <div style="margin-top: 8px; font-weight: bold; color: #6a4c93;">- Dinda</div>
+            </div>
+            <div class="item-ucapan">
+                "Cie yang nambah umur! Semoga selalu sehat, dilancarin rezekinya, dan jangan lupa traktirannya! 🍰"
+                <div style="margin-top: 8px; font-weight: bold; color: #6a4c93;">- Rina</div>
+            </div>
+            <div class="item-ucapan">
+                "Happy birthday best! Makasih udah jadi temen yang asik. Ngerjain tugas bareng, ngopi bareng, next liburan bareng lagi yuk! 🚀"
+                <div style="margin-top: 8px; font-weight: bold; color: #6a4c93;">- Maya</div>
+            </div>
+        </div>
+        
+        <!-- TOMBOL TAMBAH UCAPAN -->
+        <div class="flex-row">
+            <button class="btn" id="tombolTambahUcapan">
+                <i class="fas fa-pencil-alt"></i> TULIS UCAPAN
+            </button>
+            <button class="btn btn-orange" id="tombolKejutan">
+                <i class="fas fa-gift"></i> KEJUTAN!
+            </button>
+        </div>
+        
+        <!-- FORM TAMBAH UCAPAN (HIDDEN) -->
+        <div class="kotak-ucapan" id="formUcapan">
+            <h4 style="margin-bottom: 10px; color: #b34167;">✍️ Tulis pesan buat Valen:</h4>
+            <input type="text" class="input-ucapan" id="inputNama" placeholder="Nama kamu">
+            <textarea class="input-ucapan" id="inputPesan" placeholder="Ucapan selamatnya..." rows="2"></textarea>
+            <div class="flex-row">
+                <button class="btn" onclick="kirimUcapan()" style="background: #6a994e; border-bottom-color: #386641; color: white; flex: 1;">
+                    <i class="fas fa-paper-plane"></i> KIRIM
+                </button>
+                <button class="btn" onclick="batalUcapan()" style="background: #adb5bd; border-bottom-color: #6c757d; color: white; flex: 1;">
+                    BATAL
+                </button>
+            </div>
+        </div>
+        
+        <!-- PESAN KEJUTAN (HIDDEN) -->
+        <div class="kotak-ucapan" id="pesanKejutan">
+            <div style="text-align: center; padding: 10px;">
+                <span style="font-size: 3rem;">🎁✨</span>
+                <h3 style="color: #d64161; margin: 10px 0;">KEJUTAN!</h3>
+                <p style="font-size: 1.2rem;">Sebenernya ngga ada kejutan apa-apa 😂</p>
+                <p>Tapi yang jelas: <strong>SELAMAT ULANG TAHUN LAGI YA VALEN!</strong> 🎂🥳</p>
+                <button class="btn" onclick="tutupKejutan()" style="margin-top: 15px; background: #ffb3c6;">TUTUP</button>
+            </div>
+        </div>
+        
+        <!-- COUNTDOWN SEDERHANA (MENUJU ULTAH DEPAN) -->
+        <div style="margin-top: 25px;">
+            <div style="display: flex; align-items: center; gap: 10px; color: #2c6e49; margin-bottom: 10px;">
+                <i class="fas fa-hourglass-half"></i> <strong>Hitung mundur ke ultah depan:</strong>
+            </div>
+            <div class="countdown-simple">
+                <div><span id="cdHari" style="font-size: 1.8rem;">365</span> HARI</div>
+                <div><span id="cdJam" style="font-size: 1.8rem;">24</span> JAM</div>
+                <div><span id="cdMenit" style="font-size: 1.8rem;">60</span> MENIT</div>
+            </div>
+        </div>
+        
+        <!-- FOOTER SIMPLE -->
+        <div class="footer-simple">
+            <div style="font-size: 1.5rem; margin-bottom: 8px;">
+                🤜🤛
+            </div>
+            <p style="font-weight: bold; font-size: 1.2rem; color: #b34167;">
+                SEKALI LAGI, HAPPY BIRTHDAY VALEN!
+            </p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                Dari temen-temen yang selalu ada (walau sering nyebelin) 💙
+            </p>
+            <p style="margin-top: 15px;">© <span id="tahunSekarang"></span> - Kartu ultah simple buat bestie</p>
+        </div>
+    </div>
+    
+    <script>
+        // ==================== SEMUA FUNGSI JAVASCRIPT ====================
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. TAHUN DI FOOTER
+            document.getElementById('tahunSekarang').textContent = new Date().getFullYear();
+            
+            // 2. LOAD FOTO VALEN
+            const fotoArea = document.getElementById('fotoValen');
+            const img = new Image();
+            img.src = 'valen.jpg'; // GANTI DENGAN NAMA FILE FOTO VALEN
+            
+            img.onload = function() {
+                fotoArea.innerHTML = '';
+                fotoArea.appendChild(img);
+            };
+            
+            img.onerror = function() {
+                // Kalo gak ada foto, tampilin placeholder lucu
+                fotoArea.innerHTML = `
+                    <div class="foto-placeholder">
+                        <i class="fas fa-smile"></i>
+                        <p style="margin-top: 5px;"><strong>VALEN</strong></p>
+                        <p style="font-size: 0.8rem;">fotonya lupa dipasang 🤪</p>
+                    </div>
+                `;
+            };
+            
+            // 3. HITUNG UMUR VALEN
+            // ========== GANTI TANGGAL LAHIR VALEN DISINI ==========
+            const tanggalLahir = new Date('2003-02-14'); // GANTI DENGAN TANGGAL LAHIR ASLI
+            // ======================================================
+            
+            const today = new Date();
+            let umur = today.getFullYear() - tanggalLahir.getFullYear();
+            const bulanIni = today.getMonth() - tanggalLahir.getMonth();
+            
+            if (bulanIni < 0 || (bulanIni === 0 && today.getDate() < tanggalLahir.getDate())) {
+                umur--;
+            }
+            
+            document.getElementById('umurValen').textContent = umur;
+            
+            // 4. COUNTDOWN KE ULTAH BERIKUTNYA
+            // ========== GANTI TANGGAL LAHIR JUGA DISINI ==========
+            function updateCountdown() {
+                const sekarang = new Date();
+                let ultahDepan = new Date(sekarang.getFullYear(), 1, 14); // 14 FEBRUARI (bulan 1 = Feb)
+                
+                if (sekarang > ultahDepan) {
+                    ultahDepan.setFullYear(ultahDepan.getFullYear() + 1);
+                }
+                
+                const selisih = ultahDepan - sekarang;
+                
+                const hari = Math.floor(selisih / (1000 * 60 * 60 * 24));
+                const jam = Math.floor((selisih % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const menit = Math.floor((selisih % (1000 * 60 * 60)) / (1000 * 60));
+                
+                document.getElementById('cdHari').textContent = hari;
+                document.getElementById('cdJam').textContent = jam;
+                document.getElementById('cdMenit').textContent = menit;
+            }
+            
+            updateCountdown();
+            setInterval(updateCountdown, 60000); // Update tiap menit
+            
+            // 5. TOMBOL TAMBAH UCAPAN
+            document.getElementById('tombolTambahUcapan').addEventListener('click', function() {
+                document.getElementById('formUcapan').classList.add('show');
+                this.style.display = 'none';
+            });
+            
+            // 6. TOMBOL KEJUTAN
+            document.getElementById('tombolKejutan').addEventListener('click', function() {
+                document.getElementById('pesanKejutan').classList.add('show');
+                // Efek confetti simple
+                bikinConfetti();
+            });
+        });
+        
+        // FUNGSI KIRIM UCAPAN
+        function kirimUcapan() {
+            const nama = document.getElementById('inputNama').value.trim();
+            const pesan = document.getElementById('inputPesan').value.trim();
+            
+            if (nama === '' || pesan === '') {
+                alert('Isi dulu dong nama sama pesannya! 😁');
+                return;
+            }
+            
+            // Tambah ucapan ke daftar
+            const daftar = document.getElementById('daftarUcapan');
+            const ucapanBaru = document.createElement('div');
+            ucapanBaru.className = 'item-ucapan';
+            ucapanBaru.innerHTML = `
+                "${pesan}"
+                <div style="margin-top: 8px; font-weight: bold; color: #6a4c93;">- ${nama}</div>
+            `;
+            
+            daftar.appendChild(ucapanBaru);
+            
+            // Reset form
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputPesan').value = '';
+            document.getElementById('formUcapan').classList.remove('show');
+            document.getElementById('tombolTambahUcapan').style.display = 'block';
+            
+            // Notifikasi
+            alert('Yeay! Ucapan kamu udah nongol! 🎉');
+            bikinConfetti();
+        }
+        
+        // FUNGSI BATAL UCAPAN
+        function batalUcapan() {
+            document.getElementById('formUcapan').classList.remove('show');
+            document.getElementById('tombolTambahUcapan').style.display = 'block';
+            document.getElementById('inputNama').value = '';
+            document.getElementById('inputPesan').value = '';
+        }
+        
+        // FUNGSI TUTUP KEJUTAN
+        function tutupKejutan() {
+            document.getElementById('pesanKejutan').classList.remove('show');
+        }
+        
+        // FUNGSI CONFETTI SIMPLE
+        function bikinConfetti() {
+            const warna = ['#ffb3c6', '#ffd966', '#b5ead7', '#cdb4ff', '#a2d2ff'];
+            
+            for (let i = 0; i < 20; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'fixed';
+                confetti.style.width = Math.random() * 12 + 5 + 'px';
+                confetti.style.height = Math.random() * 12 + 5 + 'px';
+                confetti.style.backgroundColor = warna[Math.floor(Math.random() * warna.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+                confetti.style.top = '-20px';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.zIndex = '9999';
+                confetti.style.pointerEvents = 'none';
+                
+                document.body.appendChild(confetti);
+                
+                const anim = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${window.innerHeight + 50}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 1500 + 1000,
+                    easing: 'cubic-bezier(0.2, 0.8, 0.4, 1)'
+                });
+                
+                anim.onfinish = () => confetti.remove();
+            }
+        }
+    </script>
+</body>
+</html>
